@@ -56,3 +56,12 @@ window.onSpotifyIframeApiReady = function (IFrameAPI) {
 let script = document.createElement("script");
 script.src = "https://open.spotify.com/embed/iframe-api/v1";
 document.head.appendChild(script);
+
+let inditas = document.getElementById("inditas");
+let kezdokepernyo = document.getElementById("kezdokepernyo");
+let szoba = document.getElementById("szoba");
+
+inditas.addEventListener("click", function () {
+    kezdokepernyo.style.display = "none";
+    szoba.style.display = "block";
+});

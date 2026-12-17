@@ -1,3 +1,74 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #180308;
+    color: #fff1d0;
+}
+
+#kezdokepernyo {
+    width: 100%;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(circle, #801c30, #430b18, #180308);
+
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+#kezdokepernyo h1 {
+    font-size: clamp(35px, 7vw, 75px);
+    color: #e8c47c;
+    margin-bottom: 20px;
+}
+
+#kezdokepernyo p {
+    font-size: 18px;
+    font-style: italic;
+}
+
+#inditas {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin: 40px;
+}
+
+#ajandek {
+    display: inline-block;
+    font-size: 120px;
+    animation: lebeges 3s ease-in-out infinite;
+}
+
+@keyframes lebeges {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+#szoba {
+    display: none;
+    min-height: 100dvh;
+    background-image: url("kepek/nagyhatter.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
 #radio {
     background: transparent;
     border: none;
