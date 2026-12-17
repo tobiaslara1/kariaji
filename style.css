@@ -1,0 +1,17 @@
+#radio {
+    background: transparent;
+    border: none;
+    font-size: 60px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#radio:hover {
+    transform: scale(1.1);
+}
+
+#lejatszo {
+    display: none;
+    width: 90%;
+    max-width: 350px;
+}
