@@ -25,19 +25,10 @@ window.onSpotifyIframeApiReady = function (IFrameAPI) {
 
         let ujrainditas = false;
 
-        zene.addListener("ready", function () {
-            allapot.textContent = "Lejátszó betöltve";
-        });
-
         zene.addListener("playback_update", function (esemeny) {
 
             let ido = esemeny.data.position;
             let hossz = esemeny.data.duration;
-            let szunet = esemeny.data.isPaused;
-
-            if (!szunet) {
-                allapot.textContent = "Zene lejátszása";
-            }
 
             if (ido < hossz / 2) {
                 ujrainditas = false;
@@ -45,7 +36,6 @@ window.onSpotifyIframeApiReady = function (IFrameAPI) {
 
             if (hossz > 0 && ido >= hossz - 500 && !ujrainditas) {
                 ujrainditas = true;
-                allapot.textContent = "Újraindítás...";
                 zene.seek(0);
                 zene.play();
             }
