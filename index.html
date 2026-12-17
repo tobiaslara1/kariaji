@@ -24,13 +24,29 @@
             <p id="allapot"></p>
         </div>
         <div id="ajandekok">
-            <button class="doboz" id="kirako" aria-label="Kirakó"></button>
-            <button class="doboz" id="memoria" aria-label="Memóriajáték"></button>
-            <button class="doboz" id="kviz" aria-label="Kvíz"></button>
+            <button class="doboz" id="elsokirako" aria-label="Kirakó"></button>
+            <button class="doboz" id="masodikkirako" aria-label="Kirakó"></button>
+            <button class="doboz" id="memoriza" aria-label="Memoriajatek"></button>
             <button class="doboz" id="autos" aria-label="Autós játék"></button>
         </div>
     </div>
-    
+
+    <div id="kirakoAblak">
+    <div id="kirakoTartalom">
+
+        <button id="bezar">×</button>
+
+        <h2 id="kirakoCim"></h2>
+
+        <div id="kirakoTabla"></div>
+
+        <p id="lepesek">Lépések száma: 0</p>
+
+        <p id="eredmeny"></p>
+
+    </div>
+</div>
     <script src="app.js" defer></script>
+    <script src="jatekok/kirako.js" defer></script>
 </body>
 </html>
