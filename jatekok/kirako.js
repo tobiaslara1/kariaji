@@ -23,8 +23,8 @@ bezar.addEventListener("click", function () {
 
 function kirakoLetrehozas(kep, oszlop, sor, arany) {
     kirakoTabla.innerHTML = "";
-    let kivalasztott = null;
-    let lepes = 0;
+    kivalasztott = null;
+    lepes = 0;
     document.getElementById("lepesek").textContent = "Lépések száma: 0";
     kirakoTabla.style.gridTemplateColumns = `repeat(${oszlop}, 1fr)`;
     kirakoTabla.style.gridTemplateRows = `repeat(${sor}, 1fr)`;
@@ -59,14 +59,14 @@ konnyu.addEventListener("click", function () {
     kirakoAblak.style.display = "flex";
     kirakoCim.textContent = "Könnyű kirakó";
     document.getElementById("kirakoTartalom").classList.add("konnyu");
-    kirakoLetrehozas("kepek/party.jpeg", 3, 4, "3 / 4");
+    kirakoLetrehozas("kepek/party.JPEG", 3, 4, "3 / 4");
 });
 
 nehez.addEventListener("click", function () {
     kirakoAblak.style.display = "flex";
     kirakoCim.textContent = "Nehéz kirakó";
     document.getElementById("kirakoTartalom").classList.remove("konnyu");
-    kirakoLetrehozas("kepek/fej.jpeg", 7, 5, "16 / 9");
+    kirakoLetrehozas("kepek/fej.JPEG", 7, 5, "16 / 9");
 });
 
 function keveres(tomb) {
