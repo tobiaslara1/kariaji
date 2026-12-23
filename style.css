@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -222,6 +224,245 @@ body {
     color: gold;
     margin-top: 10px;
 }
+#memoriaAblak {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+#memoriaTartalom {
+    position: relative;
+    background: radial-gradient(circle, #681429, #290710);
+    border: 2px solid #d4af37;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    width: 95%;
+    max-width: 650px;
+    max-height: 95dvh;
+    overflow-y: auto;
+}
+
+#memoriaTartalom h2 {
+    color: #e8c47c;
+    margin-bottom: 15px;
+}
+
+#memoriaBezar {
+    position: absolute;
+    top: 5px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    color: #e8c47c;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#memoriaTabla {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 75dvh;
+    margin: auto;
+}
+
+.kartya {
+    aspect-ratio: 3 / 4;
+    border: 2px solid #d4af37;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #a32339, #500919);
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    font-size: clamp(20px, 4vw, 45px);
+    transition: transform 0.3s;
+    min-width: 0;
+}
+
+.kartya:not(.felforditott):hover {
+    transform: scale(1.05);
+}
+
+.felforditott {
+    transform: rotateY(180deg);
+}
+
+.megtalalt {
+    border-color: #75e68a;
+    box-shadow: 0 0 10px #75e68a;
+    cursor: default;
+}
+
+#probalkozasok {
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+#memoriaEredmeny {
+    color: gold;
+    margin-top: 10px;
+}
+
+#levelAblak {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(7px);
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+#levelBezar {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    background: transparent;
+    border: none;
+    color: #e8c47c;
+    font-size: 40px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+#boritekTartalom {
+    position: relative;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    perspective: 1000px;
+}
+
+#boritek {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.6;
+    background: #690c20;
+    border-radius: 8px;
+    box-shadow: 0 15px 50px #000000aa;
+    cursor: pointer;
+    transition: opacity 0.6s, transform 0.6s;
+}
+
+#boritekFedlap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #c82b42, #850e24);
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 3;
+}
+
+#boritekEleje {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #a71932, #740b20);
+    clip-path: polygon(
+        0 0,
+        50% 60%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+    border-radius: 8px;
+    z-index: 2;
+}
+
+#pecset {
+    position: absolute;
+    top: 57%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 18%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffe39a, #bd862a);
+    border: 3px double #8b5a16;
+    color: #850e24;
+    font-size: clamp(25px, 5vw, 45px);
+    box-shadow: 0 4px 15px #00000066;
+    cursor: pointer;
+    z-index: 4;
+    transition: 0.4s;
+}
+
+#pecset:hover {
+    transform: translate(-50%, -50%) scale(1.12);
+}
+
+#levelFelirat {
+    margin-top: 30px;
+    color: #e8c47c;
+    font-size: 24px;
+    font-style: italic;
+}
+
+#boritek.nyitva #boritekFedlap {
+    transform: rotateX(180deg);
+}
+
+#boritek.nyitva #pecset {
+    opacity: 0;
+}
+
+#boritek.eltunik {
+    opacity: 0;
+    transform: translateY(80px);
+}
+
+#level {
+    display: none;
+    background: linear-gradient(135deg, #fff8e6, #f3dfb8);
+    border: 6px double #c49a50;
+    border-radius: 8px;
+    padding: 40px;
+    color: #541523;
+    font-family: "Cormorant Garamond", serif;
+    text-align: left;
+    box-shadow: 0 10px 50px #00000080;
+    max-height: 80dvh;
+    overflow-y: auto;
+    animation: levelMegjelenes 1.2s ease forwards;
+}
+
+#level h2 {
+    font-size: 38px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+#level p {
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+#alairas {
+    text-align: right;
+    font-weight: bold;
+}
+
+@keyframes levelMegjelenes {
+    from {
+        opacity: 0;
+        transform: translateY(100px) scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
 
 @media (max-width: 800px) {
     #szoba {
@@ -259,5 +500,36 @@ body {
 
     #autos {
         left: 73%;
+    }
+
+    #memoriaTabla {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    max-width: 38dvh;
+    }
+
+        #memoriaTartalom {
+        padding: 12px;
+    }
+
+    .kartya {
+        font-size: 30px;
+        border-radius: 7px;
+    }
+
+    #level {
+        padding: 22px;
+    }
+
+    #level h2 {
+        font-size: 32px;
+    }
+
+    #level p {
+        font-size: 23px;
+    }
+
+    #levelFelirat {
+        font-size: 20px;
     }
 }
